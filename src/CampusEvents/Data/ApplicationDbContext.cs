@@ -16,6 +16,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 
     public DbSet<Registration> Registrations => Set<Registration>();
 
+    public const string CategoryNameCollation = "SQL_Latin1_General_CP1_CI_AS";
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -27,7 +29,9 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 
         modelBuilder.Entity<Category>(entity =>
         {
-            entity.Property(category => category.Name).IsRequired();
+            entity.Property(category => category.Name).IsRequired().HasMaxLength(100).UseCollation(CategoryNameCollation);
+
+            entity.HasIndex(category => category.Name).IsUnique();
         });
 
         modelBuilder.Entity<Event>(entity =>
