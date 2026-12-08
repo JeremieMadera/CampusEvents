@@ -484,3 +484,5 @@ $RECYCLE.BIN/
 # Markdown files and .md directory
 .md/
 *.md
+!/README.md
+!/RTM.md
