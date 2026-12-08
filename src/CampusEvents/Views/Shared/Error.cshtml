@@ -1,14 +1,16 @@
 @model ErrorViewModel
 
 @{
-    ViewData["Title"] = "Error";
+    ViewData["Title"] = "Something went wrong";
 }
 
 <h1>Something went wrong</h1>
 
-<p>We could not complete your request.</p>
+<p role="alert">We could not complete your request. Please try again later.</p>
 
-@if (Model.ShowRequestId)
+<p><a asp-controller="Events" asp-action="Index">Return to Events</a></p>
+
+@if (Model?.ShowRequestId == true)
 {
-    <p><strong>Request ID:</strong> <code>@Model.RequestId</code></p>
+    <p><strong>Reference:</strong> <code>@Model.RequestId</code></p>
 }
