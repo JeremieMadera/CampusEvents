@@ -157,3 +157,142 @@ textarea:focus-visible {
         margin-bottom: 0.75rem;
     }
 }
+
+.event-filter-form {
+    display: grid;
+    grid-template-columns:
+        minmax(15rem, 2fr)
+        minmax(12rem, 1fr)
+        minmax(9rem, auto)
+        minmax(14rem, auto);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    align-items: start;
+}
+
+.event-filter-field {
+    min-width: 0;
+}
+
+.event-filter-label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.event-filter-control {
+    width: 100%;
+    min-height: 2.5rem;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid #8c959f;
+    border-radius: 0.25rem;
+    background: #ffffff;
+    color: inherit;
+    font: inherit;
+}
+
+.event-filter-help {
+    margin-top: 0.35rem;
+    font-size: 0.875rem;
+}
+
+.event-filter-actions {
+    display: flex;
+    gap: 0.5rem;
+    padding-top: calc(1.5em + 0.35rem);
+}
+
+.event-filter-submit,
+.event-filter-clear {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid #8c959f;
+    border-radius: 0.25rem;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.event-filter-submit {
+    background: #174ea6;
+    border-color: #174ea6;
+    color: #ffffff;
+}
+
+.event-filter-clear {
+    background: #ffffff;
+    color: #174ea6;
+}
+
+.event-filter-submit:hover {
+    background: #123d84;
+}
+
+.event-filter-clear:hover {
+    background: #f6f8fa;
+}
+
+.event-result-count {
+    margin: 0 0 1rem;
+}
+
+@media (max-width: 64rem) {
+    .event-filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .event-filter-actions {
+        padding-top: 0;
+    }
+}
+
+@media (max-width: 48rem) {
+    .event-filter-form {
+        grid-template-columns: 1fr;
+    }
+
+    .event-filter-actions {
+        padding-top: 0;
+    }
+}
+
+.event-pagination {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+}
+
+.event-page-status {
+    margin: 1rem 0 0;
+    font-weight: 600;
+}
+
+.event-pagination-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.event-page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid #8c959f;
+    border-radius: 0.25rem;
+    background: #ffffff;
+    color: #174ea6;
+    text-decoration: none;
+}
+
+.event-page-link:hover {
+    background: #f6f8fa;
+}
