@@ -1,15 +1,14 @@
 using CampusEvents.Models;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace CampusEvents.Data;
 
-public class ApplicationDbContext : DbContext
+public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 {
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
     {
     }
-
-    public DbSet<ApplicationUser> Users => Set<ApplicationUser>();
 
     public DbSet<Category> Categories => Set<Category>();
 
@@ -21,34 +20,19 @@ public class ApplicationDbContext : DbContext
 
         modelBuilder.Entity<ApplicationUser>(entity =>
         {
-            entity.ToTable("AspNetUsers");
-
-            entity.HasKey(user => user.Id);
-
-            entity.Property(user => user.Id)
-                .HasMaxLength(450)
-                .ValueGeneratedNever();
-
-            entity.Property(user => user.DisplayName)
-                .IsRequired();
+            entity.Property(user => user.DisplayName).IsRequired();
         });
 
         modelBuilder.Entity<Category>(entity =>
         {
-            entity.Property(category => category.Name)
-                .IsRequired();
+            entity.Property(category => category.Name).IsRequired();
         });
 
         modelBuilder.Entity<Event>(entity =>
         {
-            entity.Property(eventItem => eventItem.Title)
-                .IsRequired();
-
-            entity.Property(eventItem => eventItem.Description)
-                .IsRequired();
-
-            entity.Property(eventItem => eventItem.Location)
-                .IsRequired();
+            entity.Property(eventItem => eventItem.Title).IsRequired();
+            entity.Property(eventItem => eventItem.Description).IsRequired();
+            entity.Property(eventItem => eventItem.Location).IsRequired();
 
             entity.HasOne(eventItem => eventItem.Category)
                 .WithMany(category => category.Events)

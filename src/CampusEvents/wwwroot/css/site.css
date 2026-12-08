@@ -296,3 +296,106 @@ textarea:focus-visible {
 .event-page-link:hover {
     background: #f6f8fa;
 }
+
+.account-form {
+    width: min(100%, 32rem);
+    display: grid;
+    gap: 1rem;
+}
+
+.form-field {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.field-label {
+    font-weight: 600;
+}
+
+.field-control {
+    width: 100%;
+    min-height: 2.5rem;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid #8c959f;
+    border-radius: 0.25rem;
+    background: #ffffff;
+    color: inherit;
+    font: inherit;
+}
+
+.button-primary,
+.button-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid #174ea6;
+    border-radius: 0.25rem;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button-primary {
+    background: #174ea6;
+    color: #ffffff;
+}
+
+.button-primary:hover {
+    background: #123d84;
+}
+
+.button-secondary {
+    background: #ffffff;
+    color: #174ea6;
+}
+
+.button-secondary:hover {
+    background: #f6f8fa;
+}
+
+.validation-summary,
+.validation-message {
+    color: #9a0007;
+}
+
+.validation-summary:empty,
+.validation-message:empty {
+    display: none;
+}
+
+.auth-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.role-label {
+    padding: 0.15rem 0.45rem;
+    border: 1px solid #8c959f;
+    border-radius: 999px;
+    font-size: 0.85rem;
+}
+
+.logout-form {
+    margin: 0;
+}
+
+.link-button {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: #174ea6;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.account-notice {
+    padding: 0.75rem 1rem;
+    border: 1px solid #8c959f;
+    border-radius: 0.25rem;
+    background: #f6f8fa;
+}
