@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - CampusEvents</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="site-shell site-header-inner">
+            <a class="site-brand" asp-controller="Home" asp-action="Index">CampusEvents</a>
+
+            <nav class="site-nav" aria-label="Primary navigation">
+                <ul class="site-nav-list">
+                    <li><a class="site-nav-link" asp-controller="Home" asp-action="Index">Home</a></li>
+                    <li><a class="site-nav-link" asp-controller="Events" asp-action="Index">Events</a></li>
+                    <li><a class="site-nav-link" asp-controller="Home" asp-action="Privacy">Privacy</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-shell page-content">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-shell">
+            <span>&copy; CampusEvents</span>
+        </div>
+    </footer>
+</body>
+</html>
