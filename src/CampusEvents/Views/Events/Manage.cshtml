@@ -1,0 +1,75 @@
+@using CampusEvents.Models
+@model IReadOnlyList<Event>
+
+@{
+    ViewData["Title"] = "Manage Events";
+}
+
+<header class="page-heading">
+    <div>
+        <h1>Manage My Events</h1>
+        <p>
+            View Events owned by your Organizer account.
+        </p>
+    </div>
+
+    <a asp-controller="Events"
+       asp-action="Create"
+       class="button-primary">
+        Create Event
+    </a>
+</header>
+
+@if (Model.Count == 0)
+{
+    <p role="status">
+        You do not own any Events yet.
+    </p>
+}
+else
+{
+    <div class="event-management-list">
+        @foreach (var eventItem in Model)
+        {
+            <article class="event-management-item">
+                <div>
+                    <h2>@eventItem.Title</h2>
+
+                    <dl class="event-meta">
+                        <div>
+                            <dt>Status</dt>
+                            <dd>@eventItem.Status</dd>
+                        </div>
+                        <div>
+                            <dt>Category</dt>
+                            <dd>@eventItem.Category.Name</dd>
+                        </div>
+                        <div>
+                            <dt>Starts</dt>
+                            <dd>
+                                <time datetime="@eventItem.StartDateTime.ToString("yyyy-MM-ddTHH:mm:ss")">
+                                    @eventItem.StartDateTime.ToString("f")
+                                </time>
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>Capacity</dt>
+                            <dd>@eventItem.Capacity</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                @if (eventItem.Status == EventStatus.Draft)
+                {
+                    <a asp-controller="Events"
+                       asp-action="Edit"
+                       asp-route-id="@eventItem.Id"
+                       class="button-secondary">
+                        Edit
+                    </a>
+                }
+            </article>
+        }
+    </div>
+}
+
