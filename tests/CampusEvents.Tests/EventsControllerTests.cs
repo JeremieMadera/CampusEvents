@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Mvc.Routing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Time.Testing;
+using System.Security.Claims;
 using Xunit;
 
 namespace CampusEvents.Tests;
@@ -181,13 +182,59 @@ public class EventsControllerTests
         await using var verify = database.CreateContext();
         var controller = CreateController(verify, clock);
         var result = Assert.IsType<ViewResult>(await controller.Details(publishedId));
-        var model = Assert.IsType<Event>(result.Model);
-        Assert.Equal(publishedId, model.Id);
-        Assert.Equal("Resume Clinic", model.Title);
-        Assert.NotNull(model.Category);
-        Assert.Equal("Career", model.Category.Name);
-        Assert.NotNull(model.Organizer);
-        Assert.Equal("Career Services", model.Organizer.DisplayName);
+        var model = Assert.IsType<EventDetailsViewModel>(result.Model);
+        Assert.Equal(publishedId, model.EventItem.Id);
+        Assert.Equal("Resume Clinic", model.EventItem.Title);
+        Assert.NotNull(model.EventItem.Category);
+        Assert.Equal("Career", model.EventItem.Category.Name);
+        Assert.NotNull(model.EventItem.Organizer);
+        Assert.Equal("Career Services", model.EventItem.Organizer.DisplayName);
+    }
+
+    [Fact]
+    public async Task Details_PublishedEvent_ProvidesCurrentAvailabilityModel()
+    {
+        var clock = FixedClock();
+        var now = clock.GetLocalNow().DateTime;
+        await using var database = await IsolatedSqlServerDatabase.CreateAsync();
+        int publishedId;
+
+        await using (var arrange = database.CreateContext())
+        {
+            var category = new Category { Name = "Details Capacity" };
+            var organizer = new ApplicationUser { Id = "details-capacity-owner", DisplayName = "Events Team" };
+            var participant = new ApplicationUser { Id = "details-capacity-participant", DisplayName = "Participant" };
+            arrange.Categories.Add(category);
+            arrange.Users.AddRange(organizer, participant);
+            await arrange.SaveChangesAsync();
+
+            var eventItem = MakeEvent("Capacity Workshop", EventStatus.Published, now.AddDays(5),
+                category.Id, organizer.Id);
+            eventItem.Capacity = 2;
+            arrange.Events.Add(eventItem);
+            await arrange.SaveChangesAsync();
+            publishedId = eventItem.Id;
+
+            arrange.Registrations.Add(new Registration
+            {
+                UserId = participant.Id,
+                EventId = publishedId,
+                CreatedAt = now.AddHours(-1)
+            });
+            await arrange.SaveChangesAsync();
+        }
+
+        await using var verify = database.CreateContext();
+        var controller = CreateController(verify, clock);
+        controller.ControllerContext.HttpContext.User = new ClaimsPrincipal(new ClaimsIdentity());
+        var view = Assert.IsType<ViewResult>(await controller.Details(publishedId));
+        var model = Assert.IsType<EventDetailsViewModel>(view.Model);
+
+        Assert.Equal(publishedId, model.EventItem.Id);
+        Assert.Equal(EventStatus.Published, model.EventItem.Status);
+        Assert.Equal(1, model.CurrentRegistrationCount);
+        Assert.Equal(1, model.RemainingCapacity);
+        Assert.False(model.IsCurrentUserRegistered);
     }
 
     [Fact]
