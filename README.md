@@ -73,6 +73,10 @@ dotnet ef migrations script --idempotent --project .\src\CampusEvents\CampusEven
 - **GitHub Actions OIDC configuration (`CEMS Azure Deploy`):**
   - Repository secrets: `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`
   - Repository variable: `AZURE_WEBAPP_NAME`
-- **Deployed URL:** `Pending Azure provisioning & OIDC deployment` (update after Lesson 10 smoke test).
+- **Deployed URL:** <https://cems-jm-2026.azurewebsites.net>
+- **Azure environment (`spaincentral`, `rg-cems-jeremie`):**
+  - App Service: `cems-jm-2026` (`Windows Free F1`, `.NET 10`, HTTPS Only)
+  - Azure SQL: `cems-sql-jm-spaincentral.database.windows.net` / `cemsdb` (`Basic`, 5 DTUs, `db_datareader` + `db_datawriter` runtime user `cems_runtime`)
+- **Latest verified manual Release ZIP SHA-256:** `979bb87cc1a0352ffd67290ad9a986b2eede2b6b1aef90ab2b418d759fd4d6a1`
 
 Record the source commit, artifact SHA-256 digest, live deployment URL, and verification evidence in `RTM.md`.
