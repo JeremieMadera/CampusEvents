@@ -1,4 +1,4 @@
-# CEMS Lesson 09: CI quality gate and reusable Release build.
+# CEMS Lesson 10: CI quality gate and reusable Release build.
 # PRs run this directly; the deployment workflow invokes it again on main.
 name: CEMS CI
 
@@ -74,12 +74,14 @@ jobs:
           "Build commit: $env:GITHUB_SHA" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
           "Release ZIP SHA-256: $digest" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
           Write-Host "Release ZIP SHA-256: $digest"
+          $digest | Set-Content .\cems-release.sha256
 
       - name: Upload Release artifact
         uses: actions/upload-artifact@v4
         with:
           name: cems-release-${{ github.sha }}
-          path: cems-release.zip
+          path: |
+            cems-release.zip
+            cems-release.sha256
           if-no-files-found: error
           retention-days: 14
-

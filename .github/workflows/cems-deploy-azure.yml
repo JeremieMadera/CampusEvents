@@ -1,0 +1,65 @@
+# CEMS Lesson 10: gated CI followed by OIDC deployment to Azure App Service.
+# Assumes GitHub -> Azure OIDC federation scoped to main (Deployment Center).
+name: CEMS Azure Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/cems-ci.yml
+    permissions:
+      contents: read
+
+  deploy:
+    name: Deploy tested Release ZIP
+    needs: ci
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Download exactly the artifact produced by CI
+        uses: actions/download-artifact@v4
+        with:
+          name: cems-release-${{ github.sha }}
+          path: deploy_package
+
+      - name: Verify Release ZIP checksum
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected=$(tr -d '\r\n' < deploy_package/cems-release.sha256)
+          actual=$(sha256sum deploy_package/cems-release.zip | cut -d ' ' -f 1)
+          [[ "${expected,,}" == "$actual" ]]
+
+      - name: Authenticate to Azure with OpenID Connect
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy the tested ZIP to Windows App Service
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.AZURE_WEBAPP_NAME }}
+          package: ./deploy_package/cems-release.zip
+
+      - name: Verify live HTTPS catalog responds successfully
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --show-error --silent --location \
+            --retry 8 --retry-delay 10 --retry-connrefused --max-time 35 \
+            "https://${{ vars.AZURE_WEBAPP_NAME }}.azurewebsites.net/Events" \
+            --output /dev/null
+          echo "Live deployed URL: https://${{ vars.AZURE_WEBAPP_NAME }}.azurewebsites.net" >> "$GITHUB_STEP_SUMMARY"
+          echo "Deployed commit: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"

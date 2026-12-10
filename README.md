@@ -9,6 +9,7 @@ CEMS is a server-rendered ASP.NET Core MVC/Razor application with Identity, EF C
 - `tests/CampusEvents.Tests/`: relational, concurrency, and authenticated HTTP tests (`net10.0`)
 - `RTM.md`: SRS v1.4.0 Requirements Traceability Matrix and verification evidence
 - `.github/workflows/cems-ci.yml`: CI quality gate and Release packaging workflow
+- `.github/workflows/cems-deploy-azure.yml`: CI-gated OIDC deployment workflow to Azure App Service
 
 ## Prerequisites and Development configuration
 
@@ -59,10 +60,19 @@ Isolated SQL Server tests automatically create and drop temporary GUID-named dat
 - Non-Development unhandled exceptions route to `/Home/Error` returning HTTP `500` with `Views/Shared/Error.cshtml` without leaking stack traces or connection details.
 - Shared Event row coordination uses `EventWriteLock.LoadAsync` (`WITH (UPDLOCK, HOLDLOCK)`) across `RegistrationService`, `EventsController` (`Edit`, `Publish`, `Cancel`, `DeleteConfirmed`), `RegistrationsController.Cancel`, and `AdminController.CancelEvent`.
 
-## Release and deployment
+## Release and Azure deployment (Lesson 10)
 
 ```cmd
 dotnet publish .\src\CampusEvents\CampusEvents.csproj -c Release -o .\artifacts\CampusEvents-Release
+dotnet ef migrations script --idempotent --project .\src\CampusEvents\CampusEvents.csproj --startup-project .\src\CampusEvents\CampusEvents.csproj -o .\artifacts\cems-idempotent.sql
 ```
 
-Record the source commit, artifact SHA-256 digest, live deployment URL, and verification evidence in `RTM.md`. Cloud deployment is covered in Lesson 10.
+- **Azure App Service & SQL configuration (App settings):**
+  - `ASPNETCORE_ENVIRONMENT=Production`
+  - `ConnectionStrings__DefaultConnection` pointing to the Azure SQL database using the least-privilege `cems_runtime` contained user (`db_datareader` + `db_datawriter`).
+- **GitHub Actions OIDC configuration (`CEMS Azure Deploy`):**
+  - Repository secrets: `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`
+  - Repository variable: `AZURE_WEBAPP_NAME`
+- **Deployed URL:** `Pending Azure provisioning & OIDC deployment` (update after Lesson 10 smoke test).
+
+Record the source commit, artifact SHA-256 digest, live deployment URL, and verification evidence in `RTM.md`.
