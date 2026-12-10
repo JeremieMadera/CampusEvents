@@ -95,7 +95,7 @@
 }
 else
 {
-    <section aria-labelledby="event-list-heading">
+    <section class="event-catalog-grid" aria-labelledby="event-list-heading">
         <h2 id="event-list-heading" class="cems-visually-hidden">
             Published upcoming events
         </h2>
@@ -109,7 +109,7 @@ else
                     </a>
                 </h3>
 
-                <p><strong>Category:</strong> @eventItem.Category.Name</p>
+                <p><strong>Category:</strong> <span class="event-category-pill">@eventItem.Category.Name</span></p>
                 <p><strong>Location:</strong> @eventItem.Location</p>
                 <p>
                     <strong>Starts:</strong>

@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header">
         <div class="site-shell site-header-inner">
             <a class="site-brand"
@@ -109,7 +110,7 @@
         </div>
     </header>
 
-    <main class="site-shell page-content">
+    <main id="main-content" class="site-shell page-content">
         @if (TempData["AccountNotice"] is string accountNotice)
         {
             <p class="account-notice" role="status">@accountNotice</p>

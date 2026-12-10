@@ -2,6 +2,37 @@
     ViewData["Title"] = "Home";
 }
 
-<h1>Campus Events Management System</h1>
+<section class="hero-panel">
+    <span class="hero-eyebrow">Campus Events Management System</span>
+    <h1>Campus Events Management System</h1>
+    <p class="hero-lead">
+        Discover upcoming campus activities, reserve your place in seconds, and coordinate Event workflows with clear server-enforced access.
+    </p>
+    <div class="hero-actions">
+        <a class="button-primary" asp-controller="Events" asp-action="Index">Browse Upcoming Events</a>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a class="button-secondary" asp-controller="Registrations" asp-action="Mine">My Registrations</a>
+        }
+        else
+        {
+            <a class="button-secondary" asp-controller="Account" asp-action="Register">Create Account</a>
+            <a class="button-secondary" asp-controller="Account" asp-action="Login">Sign In</a>
+        }
+    </div>
+</section>
 
-<p>Welcome to the Campus Events Management System. Browse the Events preview to explore campus activities.</p>
+<section class="bento-grid" aria-label="Platform capabilities">
+    <article class="bento-card">
+        <h2>Explore &amp; Register</h2>
+        <p>Search published upcoming Events by title, location, or category with configurable 10/25/50 pagination and atomic seat protection.</p>
+    </article>
+    <article class="bento-card">
+        <h2>Organizer Workflows</h2>
+        <p>Create drafts, update capacities safely, publish or cancel upcoming Events, and monitor current participant rosters.</p>
+    </article>
+    <article class="bento-card">
+        <h2>Administrator Oversight</h2>
+        <p>Manage Event categories, grant or revoke Organizer access, and supervise all-owner schedules across the campus.</p>
+    </article>
+</section>
